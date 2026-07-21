@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-surface text-neutral-200 antialiased;
+  background-image: radial-gradient(
+    ellipse 60% 40% at 50% -10%,
+    rgba(249, 115, 22, 0.12),
+    transparent
+  );
+}
+
+.glass {
+  @apply bg-surface-raised/70 border border-surface-border backdrop-blur-md rounded-xl;
+}
+
+.btn-accent {
+  @apply bg-accent hover:bg-accent-hover text-black font-semibold rounded-lg px-4 py-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-ghost {
+  @apply border border-surface-border hover:border-accent/60 text-neutral-300 rounded-lg px-4 py-2 transition-colors;
+}
+
+.input-dark {
+  @apply bg-surface-raised border border-surface-border rounded-lg px-3 py-2 text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-accent/70 w-full;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.prose-report h1, .prose-report h2, .prose-report h3 {
+  @apply text-neutral-100 font-semibold mt-4 mb-2;
+}
+.prose-report h1 { @apply text-xl; }
+.prose-report h2 { @apply text-lg; }
+.prose-report p { @apply my-2 leading-relaxed; }
+.prose-report ul, .prose-report ol { @apply my-2 pl-5 list-disc; }
+.prose-report a { @apply text-accent underline; }
+.prose-report code { @apply bg-black/40 px-1 rounded text-sm; }
+.prose-report table { @apply w-full text-sm my-3 border-collapse; }
+.prose-report th, .prose-report td { @apply border border-surface-border px-2 py-1 text-left; }
