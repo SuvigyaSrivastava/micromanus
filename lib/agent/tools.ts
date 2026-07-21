@@ -52,7 +52,24 @@ export const TOOL_DEFINITIONS = [
   },
 ];
 
+// In-memory search cache (per serverless instance, 10 min TTL).
+// Deliberate choice over Redis: the app's latency is LLM-bound, and an
+// extra infra dependency is risk without measurable gain at this scale.
+const searchCache = new Map<string, { at: number; result: string }>();
+const SEARCH_TTL_MS = 10 * 60 * 1000;
+
 export async function webSearch(query: string): Promise<string> {
+  const cacheKey = query.trim().toLowerCase();
+  const hit = searchCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < SEARCH_TTL_MS) return hit.result;
+  const result = await webSearchUncached(query);
+  if (!result.startsWith("Search failed")) {
+    searchCache.set(cacheKey, { at: Date.now(), result });
+  }
+  return result;
+}
+
+async function webSearchUncached(query: string): Promise<string> {
   // Prefer Serper.dev (free, no card); fall back to Brave if configured.
   if (process.env.SERPER_API_KEY) {
     const res = await fetch("https://google.serper.dev/search", {

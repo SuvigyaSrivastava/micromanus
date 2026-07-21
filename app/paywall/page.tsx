@@ -66,7 +66,7 @@ export default function PaywallPage() {
             <div className="flex gap-2">
               <input
                 className="input-dark"
-                placeholder="Enter coupon code"
+                placeholder="Have a code? e.g. SID_DRDROID"
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && redeemCoupon()}
